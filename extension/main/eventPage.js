@@ -92,8 +92,6 @@ function processNewUrl(tabId, url, overrideOption)
 				{
 					log("Location not set yet: " + url, MESSAGE_TYPES.DEBUG);
 
-					stopLoading(tabId);
-
 					processedUrl = updateOptionInUrl(url, EBAY_LOCATION_IDENTIFIER, COUNTRY_LOCATION_VALUE);
 
 					urlChanged = true;
@@ -110,8 +108,6 @@ function processNewUrl(tabId, url, overrideOption)
 				{
 					log("Location not set yet: " + url, MESSAGE_TYPES.DEBUG);
 
-					stopLoading(tabId);
-
 					processedUrl = updateOptionInUrl(url, EBAY_LOCATION_IDENTIFIER, CONTINENT_LOCATION_VALUE);
 
 					urlChanged = true;
@@ -127,8 +123,6 @@ function processNewUrl(tabId, url, overrideOption)
 				if(!optionInUrlNeedsUpdating(url, EBAY_LOCATION_IDENTIFIER, CONTINENT_REGION_LOCATION_VALUE))
 				{
 					log("Location not set yet: " + url, MESSAGE_TYPES.DEBUG);
-
-					stopLoading(tabId);
 
 					processedUrl = updateOptionInUrl(url, EBAY_LOCATION_IDENTIFIER, CONTINENT_REGION_LOCATION_VALUE);
 
@@ -237,22 +231,6 @@ function setTabUrl(tabId, url)
 	let updateProperties = {url: url};
 
 	chrome.tabs.update(tabId, updateProperties);
-}
-
-function stopLoading(tabId) 
-{
-	log("Stopping tabId: " + tabId + " from loading.", MESSAGE_TYPES.DEBUG);
-
-/*
-	let script = 
-	{
-        code: "window.stop();",
-        runAt: "document_start"
-	};
-
-    chrome.tabs.executeScript(tabId, script);
-*/
-    setTabUrl(tabId, "");
 }
 
 function shouldProcessEbayUrl(url, urlType)

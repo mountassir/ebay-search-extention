@@ -1,41 +1,181 @@
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-       <title>eBay item location - My country only</title>
-       <style>
-               body: { padding: 10px; }
-       </style>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>eBay item location - My country only</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--page: #f4f6fa;
+			--surface: #ffffff;
+			--text: #202124;
+			--muted: #6b7280;
+			--border: #e5e7eb;
+			--accent: #3665f3;
+			--accent-soft: #eef3ff;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			min-width: 400px;
+			max-width: 100%;
+			margin: 0;
+			padding: 16px;
+			background: var(--page);
+			color: var(--text);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			font-size: 14px;
+		}
+
+		.app-header {
+			display: flex;
+			align-items: center;
+			gap: 11px;
+			margin-bottom: 12px;
+		}
+
+		.app-icon {
+			width: 42px;
+			height: 42px;
+			border-radius: 11px;
+			box-shadow: 0 3px 10px rgba(32, 33, 36, 0.12);
+		}
+
+		h1 {
+			margin: 0;
+			font-size: 18px;
+			line-height: 1.2;
+			letter-spacing: -0.02em;
+		}
+
+		.subtitle {
+			margin: 3px 0 0;
+			color: var(--muted);
+			font-size: 12px;
+		}
+
+		.settings-card {
+			padding: 14px;
+			border: 1px solid var(--border);
+			border-radius: 14px;
+			background: var(--surface);
+			box-shadow: 0 2px 8px rgba(32, 33, 36, 0.05);
+		}
+
+		form {
+			display: grid;
+			gap: 7px;
+		}
+
+		.option {
+			display: grid;
+			grid-template-columns: 18px minmax(0, 1fr);
+			align-items: center;
+			gap: 10px;
+			min-height: 46px;
+			padding: 9px 10px;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			cursor: pointer;
+			transition: border-color 120ms ease, background 120ms ease, box-shadow 120ms ease;
+		}
+
+		.option:hover {
+			border-color: #bdc5d1;
+			background: #fafbfc;
+		}
+
+		.option:has(input:checked) {
+			border-color: #aebff9;
+			background: var(--accent-soft);
+		}
+
+		.option:has(input:focus-visible) {
+			outline: 2px solid var(--accent);
+			outline-offset: 2px;
+		}
+
+		input[type="radio"] {
+			width: 18px;
+			height: 18px;
+			margin: 0;
+			accent-color: var(--accent);
+		}
+
+		.option span {
+			font-weight: 600;
+		}
+
+		#status {
+			position: fixed;
+			right: 16px;
+			bottom: 16px;
+			border-radius: 999px;
+			background: #202124;
+			color: #ffffff;
+			font-size: 12px;
+			font-weight: 700;
+			box-shadow: 0 6px 18px rgba(32, 33, 36, 0.22);
+			transition: padding 120ms ease;
+		}
+
+		#status:not(:empty) {
+			padding: 8px 12px;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				color-scheme: dark;
+				--page: #202124;
+				--surface: #292a2d;
+				--text: #e8eaed;
+				--muted: #adb4bb;
+				--border: #3a3d42;
+				--accent: #86a8ff;
+				--accent-soft: #293754;
+			}
+
+			.option:hover {
+				background: #303134;
+			}
+		}
+	</style>
 </head>
-<body style = "min-width:400px; max-width:100%;">
-	<h1>Settings</h1>
-	<form>
-		<input type="radio" id="countryOnlyRadioButton" name="type" title="This option forces eBay to only search for items in your country."> Only search for items in my country<br>
-		<input type="radio" id="regionOnlyRadioButton" name="type" title="This option forces eBay to only search for items in your continent, like European Union, North America etc."> Only search for items in my continent<br>
-		<input type="radio" id="continentalRegionOnlyRadioButton" name="type" title="This option forces eBay to only search for items in your continental region, useful for UK users who want to see items in the whole of Europe as a region."> Only search for items in my continental region<br>
-		<input type="radio" id="disableRadioButton" name="type" title="No location search override (as if this extension was not installed)."> Disable<br>
-	</form>
+<body>
+	<header class="app-header">
+		<img class="app-icon" src="../icons/icon-128.png" alt="">
+		<div>
+			<h1>Local Search Filter for eBay</h1>
+			<p class="subtitle">Choose your preferred item location</p>
+		</div>
+	</header>
 
-	<h1>Donate</h1>
-	If you find the extension useful, enough to deserve a price tag, please kindly click the PayPal link below for donations.
-	<br><br>
-	<a href="https://www.paypal.me/Mountassir"
-	  target="_blank">
-	  <img src="../icons/external/paypal.png">
-	</a>
-	
-	<h1>Share, contribute and report issues</h1>
-	If you find any issue with this extension or have any suggestion, please click the link below to submit your request.
-	<br><br>
-	<a href="https://github.com/mountassir/ebay-search-extention"
-	  target="_blank">
-	  <img src="../icons/external/github.png">
-	</a>
+	<main class="settings-card">
+		<form>
+			<label class="option" title="This option forces eBay to only search for items in your country.">
+				<input type="radio" id="countryOnlyRadioButton" name="type">
+				<span>Only search for items in my country</span>
+			</label>
+			<label class="option" title="This option forces eBay to only search for items in your continent, like European Union, North America etc.">
+				<input type="radio" id="regionOnlyRadioButton" name="type">
+				<span>Only search for items in my continent</span>
+			</label>
+			<label class="option" title="This option forces eBay to only search for items in your continental region, useful for UK users who want to see items in the whole of Europe as a region.">
+				<input type="radio" id="continentalRegionOnlyRadioButton" name="type">
+				<span>Only search for items in my continental region</span>
+			</label>
+			<label class="option" title="No location search override (as if this extension was not installed).">
+				<input type="radio" id="disableRadioButton" name="type">
+				<span>Disable</span>
+			</label>
+		</form>
+	</main>
 
-	<h1>Permissions</h1>
-	<p>
-    <b>storage:</b> Save the user's settings.<br>
-    </p>
-
-	<div id="status"></div>
+	<div id="status" role="status" aria-live="polite"></div>
 	<script src="../shared/constants.js"></script>
 	<script src="../shared/utils.js"></script>
 	<script src="options.js"></script>

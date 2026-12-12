@@ -1,10 +1,12 @@
-# eBay item location - My country only
+# Local Search Filter for eBay
 
-![app_screenshot](resources/store_screenshot.png)
+![app-screenshot](resources/store-screenshot.jpeg)
 
-As a frequent eBay user, I almost always found myself starting my search by first setting the filter for items in my location only. Despite the long running feedback from many users on the need for the stickiness of item location preference, eBay has yet to provide a solution. 
+Skip the international clutter and start every eBay search with only items in your country.
 
-To facilitate a more efficient search, I designed an extension that defaults my eBay searches to only items in my location. It has saved me a lot of time and has been serving me very well so I'm publishing the extension for everyone's use.
+Local Search Filter for eBay automatically defaults your searches to local listings so you don't have to keep re-selecting the filter. I built this extension to cut out the repetitive clicks in my own daily browsing, I'm sharing it for anyone else who wants faster and more relevant results.
+
+*Independent extension not affiliated with, endorsed by, or sponsored by eBay.*
 
 
 <a href="https://chrome.google.com/webstore/detail/ebay-item-location-my-cou/efhmejgmpncbkkofodbkcgmmflmjbmbo">Install on chrome from Google web store.</a>

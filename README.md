@@ -9,7 +9,7 @@ Local Search Filter for eBay automatically defaults your searches to local listi
 *Independent extension not affiliated with, endorsed by, or sponsored by eBay.*
 
 
-<a href="https://chrome.google.com/webstore/detail/ebay-item-location-my-cou/efhmejgmpncbkkofodbkcgmmflmjbmbo">Install on chrome from Google web store.</a>
+<a href="https://chrome.google.com/webstore/detail/ebay-item-location-my-cou/efhmejgmpncbkkofodbkcgmmflmjbmbo">Install on Chrome from Google web store.</a>
 
-<a href="https://addons.mozilla.org/en-GB/firefox/addon/ebay-local-search-filter/">Install on firefox from Mozilla Add-ons store</a>
+<a href="https://addons.mozilla.org/en-GB/firefox/addon/ebay-search-my-country-only/">Install on Firefox from Mozilla Add-ons store</a>
 
